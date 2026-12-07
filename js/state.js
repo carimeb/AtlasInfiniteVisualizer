@@ -73,6 +73,8 @@ const SOURCES = {
   D20: { url: 'https://www.mongodb.com/docs/atlas/cluster-additional-settings/', t: 'Configure Additional Settings — backup options (Atlas docs)' },
   D21: { url: 'https://www.mongodb.com/docs/atlas/cli/current/command/atlas-backups-restores-start/', t: 'atlas backups restores start — Atlas CLI (docs)' },
   D22: { url: 'https://www.mongodb.com/docs/atlas/cluster-config/multi-cloud-distribution/#std-label-atlas-infinite-workload-isolation', t: 'Workload Isolation on Atlas Infinite — Search index limits and automatic Search Nodes (Atlas docs)' },
+  D23: { url: 'https://www.mongodb.com/legal/sla/atlas/changes', t: 'Changes to MongoDB Atlas SLA — Atlas Infinite Public Preview (November 30, 2026)', published: '2026-11-30', publicationType: 'update' },
+  D24: { url: 'https://www.mongodb.com/legal/sla/cloud/atlas-database/', t: 'MongoDB Atlas Service Level Agreement — eligibility, service credits and exclusions (MongoDB legal)' },
   B1:  { url: 'https://www.mongodb.com/company/newsroom/press-releases/mongodb-launches-mongodb-9-0-the-best-version-ever-built-and-atlas-infinite-for-ai-scale-demand', t: 'Press release — MongoDB Launches MongoDB 9.0 … and Atlas Infinite for AI-Scale Demand' },
   B2:  { url: 'https://www.mongodb.com/company/blog/product-release-announcements/everything-announced-mongodb-local-nyc-2026', t: 'Blog — Everything Announced at MongoDB.local NYC 2026' },
   B3:  { url: 'https://www.mongodb.com/company/blog/product-release-announcements/ai-demand-constant-unpredictable-extreme-mongodb-is-built-for-it', t: 'Blog — AI Demand is Constant, Unpredictable, and Extreme. MongoDB is Built for It.' },

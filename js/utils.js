@@ -37,7 +37,10 @@ function announcementMeta(id) {
   const date = new Intl.DateTimeFormat(tx('en-US', 'pt-BR', 'es'), {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(`${source.published}T00:00:00Z`));
-  return `<span class="announcement-meta"><span>${tx('Announced', 'Divulgado em', 'Anunciado el')} <time datetime="${source.published}">${date}</time></span><span aria-hidden="true">·</span><a href="${source.url}" target="_blank" rel="noopener">${tx('Official announcement', 'Anúncio oficial', 'Anuncio oficial')} ↗</a></span>`;
+  const isUpdate = source.publicationType === 'update';
+  const dateLabel = isUpdate ? tx('Updated', 'Atualizado em', 'Actualizado el') : tx('Announced', 'Divulgado em', 'Anunciado el');
+  const linkLabel = isUpdate ? tx('Official update', 'Atualização oficial', 'Actualización oficial') : tx('Official announcement', 'Anúncio oficial', 'Anuncio oficial');
+  return `<span class="announcement-meta"><span>${dateLabel} <time datetime="${source.published}">${date}</time></span><span aria-hidden="true">·</span><a href="${source.url}" target="_blank" rel="noopener">${linkLabel} ↗</a></span>`;
 }
 
 // Keep simulation event calls compatible after removing the on-screen event feed.

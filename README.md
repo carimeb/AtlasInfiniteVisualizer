@@ -13,7 +13,7 @@ Neither view has a bottom event-log panel; the available height is reserved for 
 
 Companion to the [Data Resilience Visualizer](https://carimeb.github.io/DataResilienceVisualizer/) (replica sets, multi-region, multi-cloud on Atlas Core).
 
-> Educational and unofficial. Every factual claim carries a chip (`D1`, `B4`…) that links to the official MongoDB page it comes from. The baseline source review was completed on 2026-10-22; Search, Vector Search and Search Nodes were specifically updated on 2026-11-25 using the November 12 product announcement and current documentation. Atlas Infinite is in **Public Preview** — capabilities and docs may change before GA. Anything that is a simplified illustration (animation timings, capacity units, demand curves) is labelled as such in the UI.
+> Educational and unofficial. Every factual claim carries a chip (`D1`, `B4`…) that links to the official MongoDB page it comes from. The baseline source review was completed on 2026-10-22; Search, Vector Search and Search Nodes were specifically updated on 2026-11-25 using the November 12 product announcement and current documentation. SLA coverage and import/export guidance were updated on 2026-12-07 using the November 30 SLA change and current documentation. Atlas Infinite is in **Public Preview** — capabilities and docs may change before GA. Anything that is a simplified illustration (animation timings, capacity units, demand curves) is labelled as such in the UI.
 
 ---
 
@@ -26,13 +26,15 @@ Companion to the [Data Resilience Visualizer](https://carimeb.github.io/DataResi
 | **③ Vertical Scaling & Storage** | Pick a tier (M10–M60 General, M40–M60 Low-CPU) to watch a resize that **moves no data**. Run an **AI-agent traffic spike** or a **recurring daily peak** against an illustrative model of **operational-node auto-scaling** (scale up after >90% for 10 min, or 20 min on M10/M20, or a 1-h average >75%; scale down when the 10-min and 4-h CPU averages are below 45% and projected utilization at the lower tier is below 60% in both windows, at most once per 24 h; predictive scales up to 2 tiers ahead of cyclical peaks). CPU and memory share a utilization proxy, WiredTiger cache is assumed below 90%, and recent provisioning/restart guards are not simulated. A live panel explains each scaling decision. Ingest data against the **max storage limit** (up to 128 TB; writes blocked near the limit, reads still served). |
 | **④ Horizontal Read Scaling** | Add up to **5 read-only / analytics nodes** (7 compute nodes max) that serve reads in minutes. Change `readPreference` and `readPreferenceTags` (`nodeType`) and watch per-node load. |
 | **⑤ Backup & Restore** | Storage-layer backups, **24-hour continuous (point-in-time) window**, snapshots kept up to 3 years, and allowed restore targets. The animation illustrates the **storage step**: creating a log branch reuses existing data without copying it; the complete restore job includes other steps before the target is ready. General database cloning is identified as a future possibility built on this architecture. |
-| **⑥ Preview Limits & Sources** | **Search and Vector Search are supported**, with automatic index synchronization and the same drivers, APIs and Atlas tools as Core. Both views explain the combined 10 GB index limit per compute node, automatic migration to Dedicated Search Nodes above 8 GB (on by default), and additional Search Node cost. Deep dive also explains the removal restriction. Remaining preview limits include **multi-region, multi-cloud**, sharding, Global Clusters, Online Archive, live migration, Atlas Charts and MCP Server. Includes the 10 supported AWS regions and every official source. |
+| **⑥ Preview Limits & Sources** | **The Atlas SLA applies during the Infinite Public Preview** to eligible M10+ clusters that have been up for at least 24 hours; service credits are subject to the SLA terms and exclusions. **Search and Vector Search are supported**, with automatic index synchronization and the same drivers, APIs and Atlas tools as Core. Both views explain the combined 10 GB index limit per compute node, automatic migration to Dedicated Search Nodes above 8 GB (on by default), and additional Search Node cost. Deep dive also explains the removal restriction. Remaining preview limits include **multi-region, multi-cloud**, sharding, Global Clusters, Online Archive, live migration, Atlas Charts and MCP Server. Includes the 10 supported AWS regions and every official source. |
 
 ## Product update convention
 
 Every newly announced capability incorporated into the visualizer must show its **official announcement date and a direct link to the announcement beside its heading**, in Essentials and Deep dive. Keep the label and date format localized for EN, PT and ES. On narrow screens, the metadata may wrap below the heading.
 
 Store the announcement's publication date as `published: 'YYYY-MM-DD'` in its `SOURCES` entry and render it with `announcementMeta(sourceId)`. This link remains visible in Essentials, independently of the detailed source chips. Verify the date in the official announcement; keep any content-review date separate. If the announcement gives a different availability date, explain that distinction explicitly.
+
+For a dated clarification in an official policy change log, use `publicationType: 'update'` with the published update date. The same helper labels it “Updated / Official update” rather than implying a new product launch. For example, the November 30, 2026 SLA change clarifies coverage for eligible Atlas Infinite Public Preview clusters.
 
 For scheduled checks, compare announcements with the existing sources and Git history before making changes. Incorporate confirmed Atlas Infinite news that affects this tool, preserve its simulation behavior, update all three languages and both views, refresh changed script hashes, rebuild the standalone, run the tests, check the affected UI, and verify the published commit. Do not create a commit just to advance a review date when the information is unchanged.
 
@@ -105,6 +107,8 @@ Documentation (`D*`)
 * D20 [Configure Additional Settings (backup)](https://www.mongodb.com/docs/atlas/cluster-additional-settings/)
 * D21 [atlas backups restores start — Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/command/atlas-backups-restores-start/)
 * D22 [Workload Isolation on Atlas Infinite — Search index limits and automatic Search Nodes](https://www.mongodb.com/docs/atlas/cluster-config/multi-cloud-distribution/#std-label-atlas-infinite-workload-isolation)
+* D23 [Changes to MongoDB Atlas SLA — Atlas Infinite Public Preview (November 30, 2026)](https://www.mongodb.com/legal/sla/atlas/changes)
+* D24 [MongoDB Atlas Service Level Agreement — eligibility, service credits and exclusions](https://www.mongodb.com/legal/sla/cloud/atlas-database/)
 
 Blog, press and product pages (`B*`, vendor claims)
 

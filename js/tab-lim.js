@@ -12,6 +12,11 @@ function limRender() {
   $('lim-hero').innerHTML = hero.map(([b, s]) => `<div class="h"><div class="big">${b}</div><div class="sm">${s}</div></div>`).join('');
   const regions = INF_REGIONS.map(([r, n]) => `<code>${r}</code> ${n}`).join(' · ');
 
+  const slaItems = [
+    ['yes', tx('<b>The MongoDB Atlas SLA also applies during the Atlas Infinite Public Preview.</b> Eligible clusters must be <b>M10 or above</b> and have been up for <b>at least 24 hours</b>.', '<b>O SLA do MongoDB Atlas também se aplica durante o Public Preview do Atlas Infinite.</b> Os clusters elegíveis devem ser <b>M10 ou superior</b> e estar em funcionamento há <b>pelo menos 24 horas</b>.', '<b>El SLA de MongoDB Atlas también se aplica durante la vista previa pública de Atlas Infinite.</b> Los clústeres elegibles deben ser <b>M10 o superiores</b> y llevar <b>al menos 24 horas</b> en funcionamiento.'), ['D1', 'D24']],
+    ['lim', tx('Monthly uptime below <b>99.995%</b> may qualify for service credits, subject to the SLA’s claim requirements and exclusions.', 'Disponibilidade mensal abaixo de <b>99,995%</b> pode dar direito a créditos de serviço, conforme os requisitos de solicitação e as exclusões do SLA.', 'Una disponibilidad mensual inferior al <b>99,995%</b> puede dar derecho a créditos de servicio, según los requisitos de solicitud y las exclusiones del SLA.'), ['D24']],
+  ];
+
   // Shared by Essentials and Deep dive: availability plus the limits that affect use.
   const searchItems = [
     ['yes', tx('<b>Atlas Search and Vector Search are supported.</b> Run full-text, similarity and hybrid searches on your operational data. Indexes stay in sync automatically, using the same drivers, APIs and Atlas tools as on Atlas Core.', '<b>Atlas Search e Vector Search são suportados.</b> Faça buscas textuais, por similaridade e híbridas nos dados do banco. Os índices acompanham os dados automaticamente, com os mesmos drivers, APIs e ferramentas do Atlas Core.', '<b>Atlas Search y Vector Search son compatibles.</b> Realiza búsquedas de texto, por similitud e híbridas sobre los datos de la base. Los índices se sincronizan automáticamente, con los mismos drivers, APIs y herramientas de Atlas Core.'), ['B8', 'D1']],
@@ -38,7 +43,6 @@ function limRender() {
     ], 'B8'],
     ['⚙', tx('Cluster & operations', 'Cluster e operação', "Clúster y operaciones"), [
       ['lim', tx('<b>Tiers:</b> M10–M60 General and M40–M60 Low-CPU; M80 and larger not supported.', '<b>Tiers:</b> M10–M60 General e M40–M60 Low-CPU; M80 ou maiores não suportados.', "<b>Niveles:</b> M10–M60 General y M40–M60 Low-CPU; M80 y superiores no son compatibles."), ['D1', 'D3']],
-      ['no', tx('<b>No uptime SLA</b> during the public preview.', '<b>Sem SLA de uptime</b> durante o public preview.', "<b>Sin SLA de disponibilidad</b> durante la vista previa pública."), ['D1']],
       ['no', tx('<b>Edition is fixed at creation</b> — you can\'t convert a cluster between Atlas Core and Atlas Infinite.', '<b>A edição é definida na criação</b> — não é possível converter um cluster entre Atlas Core e Atlas Infinite.', "<b>La edición se fija al crear el clúster</b>: no se puede convertir un clúster entre Atlas Core y Atlas Infinite."), ['D1', 'D11']],
       ['lim', tx('<b>MongoDB 9.x</b>, always “Latest Version With Auto Upgrades”.', '<b>MongoDB 9.x</b>, sempre “Latest Version With Auto Upgrades”.', "<b>MongoDB 9.x</b>, siempre “Latest Version With Auto Upgrades”."), ['D1', 'D11']],
       ['lim', tx('<b>Default write concern</b> is <code>w:"majority"</code>; the Atlas UI does not allow changing it.', 'O <b>write concern padrão</b> é <code>w:"majority"</code>; a interface do Atlas não permite alterá-lo.', "El <b>write concern predeterminado</b> es <code>w:\"majority\"</code>; la interfaz de Atlas no permite cambiarlo."), ['D2', 'D20']],
@@ -62,7 +66,7 @@ function limRender() {
     ]],
     ['🔐', tx('Migration & security', 'Migração e segurança', "Migración y seguridad"), [
       ['no', tx('<b>Live migration</b> (mongosync-based pull) into Atlas Infinite.', '<b>Live migration</b> (pull baseado em mongosync) para o Atlas Infinite.', "<b>Migración en vivo</b> (pull basado en mongosync) hacia Atlas Infinite."), ['D14', 'D1']],
-      ['lim', tx('Load data with <b>mongodump/mongorestore</b> (needs a write freeze; no <code>--oplog</code>/<code>--oplogReplay</code>), <b>mongoimport</b> or bulk writes.', 'Carregue dados com <b>mongodump/mongorestore</b> (exige congelar escritas; sem <code>--oplog</code>/<code>--oplogReplay</code>), <b>mongoimport</b> ou bulk writes.', "Carga datos con <b>mongodump/mongorestore</b> (requiere detener las escrituras; sin <code>--oplog</code>/<code>--oplogReplay</code>), <b>mongoimport</b> o escrituras masivas."), ['D10', 'D1']],
+      ['lim', tx('Load data with <b>mongodump/mongorestore</b> (needs a write freeze; restoring into Infinite does not support <code>--oplogReplay</code>), <b>mongoimport</b> or bulk writes. You can use <code>mongodump --oplog</code> when exporting from Infinite.', 'Carregue dados com <b>mongodump/mongorestore</b> (exige congelar escritas; restaurar no Infinite não suporta <code>--oplogReplay</code>), <b>mongoimport</b> ou bulk writes. É possível usar <code>mongodump --oplog</code> ao exportar do Infinite.', 'Carga datos con <b>mongodump/mongorestore</b> (requiere detener las escrituras; restaurar en Infinite no admite <code>--oplogReplay</code>), <b>mongoimport</b> o escrituras masivas. Puedes usar <code>mongodump --oplog</code> al exportar desde Infinite.'), ['D10', 'D1']],
       ['lim', tx('<b>Customer-managed keys</b> only via AWS KMS (no Azure Key Vault / Google Cloud KMS).', '<b>Chaves gerenciadas pelo cliente</b> apenas via AWS KMS (sem Azure Key Vault / Google Cloud KMS).', "<b>Claves administradas por el cliente</b> solo mediante AWS KMS (sin Azure Key Vault / Google Cloud KMS)."), ['D1']],
       ['yes', tx('<b>Encryption is mandatory</b>: data is encrypted on the compute node before it reaches the storage layer, which can\'t read it.', '<b>Criptografia obrigatória</b>: os dados são criptografados no nó de compute antes de chegar à camada de storage, que não consegue lê-los.', "<b>El cifrado es obligatorio</b>: los datos se cifran en el nodo de compute antes de llegar a la capa de storage, que no puede leerlos."), ['D1', 'D19']],
     ]],
@@ -73,13 +77,13 @@ function limRender() {
   ];
   const ico = { no: '✕', lim: '!', yes: '✓', plan: '→' };
   const renderItems = items => items.map(([k, h, ids]) => `<div class="lim-item"><span class="ico ${k}">${ico[k]}</span><span>${h}${src(...ids)}</span></div>`).join('');
+  $('lim-sla').innerHTML = `<div class="announcement-heading"><div class="card-title">${tx('SLA during the Public Preview', 'SLA durante o Public Preview', 'SLA durante la vista previa pública')}</div>${announcementMeta('D23')}</div>${renderItems(slaItems)}`;
   $('lim-search').innerHTML = `<div class="announcement-heading"><div class="card-title">${tx('Search and Vector Search are now available', 'Search e Vector Search agora disponíveis', 'Search y Vector Search ya disponibles')}</div>${announcementMeta('B8')}</div>${renderItems(searchItems)}`;
   // Essentials: the restrictions that matter most when positioning Atlas Infinite
   const key = [
     ['no', tx('Multi-region clusters', 'Clusters multi-region', "Clústeres con varias regiones")],
     ['no', tx('Multi-cloud (AWS only for now)', 'Multi-cloud (por enquanto só AWS)', "Varias nubes (solo AWS por ahora)")],
     ['no', tx('Sharded & Global Clusters', 'Clusters shardeados e Global Clusters', "Clústeres con sharding y Global Clusters")],
-    ['no', tx('Uptime SLA (during preview)', 'SLA de uptime (durante o preview)', "SLA de disponibilidad (durante la vista previa)")],
     ['lim', tx('Tiers M10–M60 (no M80+)', 'Tiers M10–M60 (sem M80+)', "Niveles M10–M60 (sin M80 o superior)")],
     ['no', tx('Online Archive · Kubernetes Operator', 'Online Archive · Kubernetes Operator', "Online Archive · Kubernetes Operator")],
     ['no', tx('Live migration from Atlas Core', 'Live migration a partir do Atlas Core', "Migración en vivo desde Atlas Core")],
@@ -97,6 +101,6 @@ function limRender() {
 
 function footRender() {
   $('foot').innerHTML = tx(
-    `Educational, unofficial tool · based on MongoDB public documentation, blog posts and press releases · Search/Vector Search information reviewed on November 25, 2026 · Atlas Infinite is in Public Preview and may change · simplified illustrations are labelled as such · see <a href="javascript:switchTab('lim')">sources</a>`,
-    `Ferramenta educativa e não oficial · baseada em documentação pública, posts de blog e press releases da MongoDB · informações de Search/Vector Search revisadas em 25 de novembro de 2026 · o Atlas Infinite está em Public Preview e pode mudar · ilustrações simplificadas estão sinalizadas · veja as <a href="javascript:switchTab('lim')">fontes</a>`, `Herramienta educativa no oficial · basada en documentación pública, blogs y comunicados de MongoDB · información de Search/Vector Search revisada el 25 de noviembre de 2026 · Atlas Infinite está en vista previa pública y puede cambiar · las ilustraciones simplificadas se identifican como tales · consulta las <a href="javascript:switchTab('lim')">fuentes</a>`);
+    `Educational, unofficial tool · based on MongoDB public documentation, blog posts and press releases · SLA and import/export guidance reviewed on December 7, 2026; Search/Vector Search on November 25, 2026 · Atlas Infinite is in Public Preview and may change · simplified illustrations are labelled as such · see <a href="javascript:switchTab('lim')">sources</a>`,
+    `Ferramenta educativa e não oficial · baseada em documentação pública, posts de blog e press releases da MongoDB · SLA e orientações de importação/exportação revisados em 7 de dezembro de 2026; Search/Vector Search em 25 de novembro de 2026 · o Atlas Infinite está em Public Preview e pode mudar · ilustrações simplificadas estão sinalizadas · veja as <a href="javascript:switchTab('lim')">fontes</a>`, `Herramienta educativa no oficial · basada en documentación pública, blogs y comunicados de MongoDB · SLA y guía de importación/exportación revisados el 7 de diciembre de 2026; Search/Vector Search el 25 de noviembre de 2026 · Atlas Infinite está en vista previa pública y puede cambiar · las ilustraciones simplificadas se identifican como tales · consulta las <a href="javascript:switchTab('lim')">fuentes</a>`);
 }
